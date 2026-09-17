@@ -97,6 +97,7 @@ gaps.outer.right =      0
     alt-w = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Safari'
     alt-e = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Finder'
     alt-r = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh WezTerm'
+    alt-c = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Claude'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
     alt-a = 'workspace A'

@@ -55,6 +55,13 @@ else
         open -na "$app"
       fi
       ;;
+    Claude)
+      # Claude for desktop is an Electron app: not AppleScript-scriptable, and
+      # it holds a single-instance lock, so `open -na` would be a no-op rather
+      # than a second window. Just bring the existing window up -- if it lives
+      # on another workspace, AeroSpace follows it there.
+      open -a "$app"
+      ;;
     *)
       # Generic fallback: most Cocoa apps expose "make new window" via AppleScript.
       osascript -e "tell application \"$app\" to make new window" >/dev/null 2>&1 \
