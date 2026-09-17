@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Open a NEW window of an app on the CURRENT AeroSpace workspace.
+#
+# Without this, activating an app that already has a window on another
+# workspace makes macOS raise that window, and AeroSpace follows it --
+# yanking you off the workspace you were on. Here we create the window
+# first (without activating the app), then pull it onto the focused
+# workspace and focus it directly by window id.
+#
+# Usage: new-window.sh <App Name> [url-or-path]
+
+set -uo pipefail
+
+app="${1:-Safari}"
+arg="${2:-}"
+
+bundle_id="$(osascript -e "id of app \"$app\"" 2>/dev/null)" || bundle_id=""
+
+ids() {
+  [ -n "$bundle_id" ] || return 0
+  aerospace list-windows --monitor all --app-bundle-id "$bundle_id" --format '%{window-id}' 2>/dev/null | sort
+}
+
+ws="$(aerospace list-workspaces --focused)"
+before="$(ids)"
+running="$(osascript -e "application \"$app\" is running" 2>/dev/null)"
+
+if [ "$running" != "true" ]; then
+  # Not running yet: a plain open gives us our window.
+  if [ -n "$arg" ]; then open -a "$app" "$arg"; else open -a "$app"; fi
+else
+  case "$app" in
+    Safari)
+      if [ -n "$arg" ]; then
+        osascript -e "tell application \"Safari\" to make new document with properties {URL:\"$arg\"}" >/dev/null
+      else
+        osascript -e 'tell application "Safari" to make new document' >/dev/null
+      fi
+      ;;
+    Finder)
+      # Finder is always "running", so it never takes the open -a branch above.
+      osascript -e 'tell application "Finder" to make new Finder window' >/dev/null
+      [ -n "$arg" ] && osascript -e "tell application \"Finder\" to set target of front Finder window to (POSIX file \"$arg\" as alias)" >/dev/null
+      ;;
+    Terminal)
+      osascript -e "tell application \"Terminal\" to do script \"${arg}\"" >/dev/null
+      ;;
+    WezTerm)
+      # WezTerm isn't AppleScript-scriptable; its own CLI spawns a window in
+      # the running instance, which beats open -n (that starts a 2nd process).
+      cli="/Applications/WezTerm.app/Contents/MacOS/wezterm"
+      if [ -x "$cli" ]; then
+        "$cli" cli spawn --new-window >/dev/null 2>&1 || open -na "$app"
+      else
+        open -na "$app"
+      fi
+      ;;
+    *)
+      # Generic fallback: most Cocoa apps expose "make new window" via AppleScript.
+      osascript -e "tell application \"$app\" to make new window" >/dev/null 2>&1 \
+        || open -na "$app" ${arg:+"$arg"}
+      ;;
+  esac
+fi
+
+# Wait for AeroSpace to notice the new window (up to ~3s).
+new=""
+for _ in $(seq 1 60); do
+  after="$(ids)"
+  new="$(comm -13 <(printf '%s\n' "$before") <(printf '%s\n' "$after") | tail -n 1)"
+  [ -n "$new" ] && break
+  sleep 0.05
+done
+
+[ -n "$new" ] || exit 0
+
+aerospace move-node-to-workspace --window-id "$new" "$ws" 2>/dev/null
+aerospace focus --window-id "$new"

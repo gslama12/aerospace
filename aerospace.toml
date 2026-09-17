@@ -1,0 +1,139 @@
+# Place a copy of this config to ~/.aerospace.toml
+# After that, you can edit ~/.aerospace.toml to your liking
+
+# Config version for compatibility and deprecations
+# See: https://nikitabobko.github.io/AeroSpace/guide#config-version
+config-version = 2
+
+# Start AeroSpace at login
+start-at-login = true
+
+# Launch/reload sketchybar when AeroSpace starts, and whenever workspaces change
+after-startup-command = [
+  'exec-and-forget borders active_color=0xffc6a0f6 inactive_color=0x00000000 width=8.0 hidpi=on style=round'
+]
+exec-on-workspace-change = []
+
+# Automatically reload the config when the config file is saved
+# After setting this to true, reload once manually to start the auto-reloading
+auto-reload-config = true
+
+# Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+# See: https://nikitabobko.github.io/AeroSpace/guide#layouts
+accordion-padding = 30
+
+# Possible values: tiles|accordion
+default-root-container-layout = 'tiles'
+
+# Possible values: horizontal|vertical|auto
+default-root-container-orientation = 'auto'
+
+# Mouse follows focus when focused monitor changes
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
+automatically-unhide-macos-hidden-apps = false
+
+# List of workspaces that should stay alive even when they contain no windows,
+# even when they are invisible.
+# This config option is only available since 'config-version = 2'
+persistent-workspaces = ["A", "S", "D", "F", "G", "H"]
+
+# A callback that runs every time binding mode changes
+on-mode-changed = []
+
+focus-follows-mouse.enabled = false
+
+# Possible values: (qwerty|dvorak|colemak)
+key-mapping.preset = 'qwerty'
+
+# Gaps between windows (inner-*) and between monitor edges (outer-*).
+gaps.inner.horizontal = 10
+gaps.inner.vertical =   10
+gaps.outer.left =       0
+gaps.outer.bottom =     0
+gaps.outer.top =        0
+gaps.outer.right =      0
+
+# 'main' binding mode declaration
+[mode.main.binding]
+
+    # See: https://nikitabobko.github.io/AeroSpace/commands#layout
+    alt-slash = 'layout tiles horizontal vertical'
+    alt-comma = 'layout accordion horizontal vertical'
+
+    # Toggle the focused window between tiling and floating
+    alt-t = 'layout floating tiling'
+
+    # Toggle fullscreen for the focused window
+    # See: https://nikitabobko.github.io/AeroSpace/commands#fullscreen
+    alt-b = 'fullscreen'
+
+    # See: https://nikitabobko.github.io/AeroSpace/commands#focus
+    alt-j = 'focus left'
+    alt-l = 'focus down'
+    alt-k = 'focus up'
+    alt-semicolon = 'focus right'
+
+    # See: https://nikitabobko.github.io/AeroSpace/commands#move
+    alt-shift-j = 'move left'
+    alt-shift-l = 'move down'
+    alt-shift-k = 'move up'
+    alt-shift-semicolon = 'move right'
+
+    # See: https://nikitabobko.github.io/AeroSpace/commands#resize
+    alt-u = 'resize smart -100'
+    alt-i = 'resize smart +100'
+
+    # Closing windows
+    alt-q = 'close'
+
+    # Applications
+    # Always open a NEW window on the current workspace instead of letting
+    # macOS raise an existing window sitting on another workspace.
+    alt-w = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Safari'
+    alt-e = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Finder'
+    alt-r = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh WezTerm'
+
+    # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
+    alt-a = 'workspace A'
+    alt-s = 'workspace S'
+    alt-d = 'workspace D'
+    alt-f = 'workspace F'
+    alt-g = 'workspace G'
+    alt-h = 'workspace H'
+
+    # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
+    alt-shift-a = 'move-node-to-workspace --focus-follows-window A'
+    alt-shift-s = 'move-node-to-workspace --focus-follows-window S'
+    alt-shift-d = 'move-node-to-workspace --focus-follows-window D'
+    alt-shift-f = 'move-node-to-workspace --focus-follows-window F'
+    alt-shift-g = 'move-node-to-workspace --focus-follows-window G'
+    alt-shift-h = 'move-node-to-workspace --focus-follows-window H'
+
+    # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
+    alt-tab = 'workspace-back-and-forth'
+    # See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor
+    alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+
+    # Move just the focused window to the next monitor and follow it there
+    # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-monitor
+    alt-ctrl-tab = 'move-node-to-monitor --wrap-around next --focus-follows-window'
+
+    # See: https://nikitabobko.github.io/AeroSpace/commands#mode
+    alt-shift-m = 'mode service'
+
+# 'service' binding mode declaration.
+[mode.service.binding]
+    esc = ['reload-config', 'mode main']
+    r = ['flatten-workspace-tree', 'mode main'] # reset layout
+    f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
+    backspace = ['close-all-windows-but-current', 'mode main']
+
+    alt-shift-j = ['join-with left', 'mode main']
+    alt-shift-l = ['join-with down', 'mode main']
+    alt-shift-k = ['join-with up', 'mode main']
+    alt-shift-semicolon = ['join-with right', 'mode main']
