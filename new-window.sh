@@ -83,3 +83,27 @@ done
 
 aerospace move-node-to-workspace --window-id "$new" "$ws" 2>/dev/null
 aerospace focus --window-id "$new"
+
+# If the workspace was empty, AeroSpace already treated the brand-new window as
+# focused, so the `focus` above was a no-op: it never activated the app, and the
+# keystrokes kept going to whatever was frontmost before (which also drags
+# AeroSpace back to that window's workspace a moment later). So make sure the app
+# is really frontmost. We do that through System Events instead of `open -a`,
+# because `open -a` raises the app's *previous* window -- possibly on another
+# workspace -- and AeroSpace follows it there.
+front_bundle_id() {
+  osascript -e 'tell application "System Events" to bundle identifier of first application process whose frontmost is true' 2>/dev/null
+}
+
+if [ -n "$bundle_id" ]; then
+  for _ in $(seq 1 10); do
+    [ "$(front_bundle_id)" = "$bundle_id" ] && break
+    osascript -e "tell application \"System Events\" to set frontmost of (first application process whose bundle identifier is \"$bundle_id\") to true" >/dev/null 2>&1
+    sleep 0.1
+  done
+else
+  osascript -e "tell application \"$app\" to activate" >/dev/null 2>&1
+fi
+
+# Re-assert, in case activating the app raised a different window.
+aerospace focus --window-id "$new"
