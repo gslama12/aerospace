@@ -58,73 +58,80 @@ gaps.outer.bottom =     0
 gaps.outer.top =        0
 gaps.outer.right =      0
 
+# Karabiner rewrites LEFT Option into ctrl+option on exactly the keys bound
+# below (rule: "AeroSpace: left Option adds ctrl"). That is why every binding
+# here is alt-ctrl-: press it with the left Option. The right Option is never
+# touched, so it still types @ € ç ... See ~/.config/karabiner/assets/
+# complex_modifications/aerospace-left-option.json -- a new binding here needs
+# its key added there too.
+
 # 'main' binding mode declaration
 [mode.main.binding]
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#layout
-    alt-slash = 'layout tiles horizontal vertical'
+    alt-ctrl-slash = 'layout tiles horizontal vertical'
 
     # Toggle the focused window between tiling and floating
-    alt-t = 'layout floating tiling'
+    alt-ctrl-t = 'layout floating tiling'
 
     # Toggle fullscreen for the focused window
     # See: https://nikitabobko.github.io/AeroSpace/commands#fullscreen
-    alt-b = 'fullscreen'
+    alt-ctrl-b = 'fullscreen'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
-    alt-j = 'focus left'
-    alt-l = 'focus down'
-    alt-k = 'focus up'
-    alt-semicolon = 'focus right'
+    alt-ctrl-j = 'focus left'
+    alt-ctrl-l = 'focus down'
+    alt-ctrl-k = 'focus up'
+    alt-ctrl-semicolon = 'focus right'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move
-    alt-shift-j = 'move left'
-    alt-shift-l = 'move down'
-    alt-shift-k = 'move up'
-    alt-shift-semicolon = 'move right'
+    alt-ctrl-shift-j = 'move left'
+    alt-ctrl-shift-l = 'move down'
+    alt-ctrl-shift-k = 'move up'
+    alt-ctrl-shift-semicolon = 'move right'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#resize
-    alt-u = 'resize smart -100'
-    alt-i = 'resize smart +100'
+    alt-ctrl-u = 'resize smart -100'
+    alt-ctrl-i = 'resize smart +100'
 
     # Closing windows
-    alt-x = 'close'
+    alt-ctrl-x = 'close'
 
     # Applications
     # Always open a NEW window on the current workspace instead of letting
     # macOS raise an existing window sitting on another workspace.
-    alt-w = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Safari'
-    alt-e = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Finder'
-    alt-r = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh WezTerm'
-    alt-c = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Claude'
+    alt-ctrl-w = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Safari'
+    alt-ctrl-e = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Finder'
+    alt-ctrl-r = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh WezTerm'
+    alt-ctrl-c = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Claude'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
-    alt-a = 'workspace A'
-    alt-s = 'workspace S'
-    alt-d = 'workspace D'
-    alt-f = 'workspace F'
-    alt-g = 'workspace G'
-    alt-h = 'workspace H'
+    alt-ctrl-a = 'workspace A'
+    alt-ctrl-s = 'workspace S'
+    alt-ctrl-d = 'workspace D'
+    alt-ctrl-f = 'workspace F'
+    alt-ctrl-g = 'workspace G'
+    alt-ctrl-h = 'workspace H'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
-    alt-shift-a = 'move-node-to-workspace --focus-follows-window A'
-    alt-shift-s = 'move-node-to-workspace --focus-follows-window S'
-    alt-shift-d = 'move-node-to-workspace --focus-follows-window D'
-    alt-shift-f = 'move-node-to-workspace --focus-follows-window F'
-    alt-shift-g = 'move-node-to-workspace --focus-follows-window G'
-    alt-shift-h = 'move-node-to-workspace --focus-follows-window H'
+    alt-ctrl-shift-a = 'move-node-to-workspace --focus-follows-window A'
+    alt-ctrl-shift-s = 'move-node-to-workspace --focus-follows-window S'
+    alt-ctrl-shift-d = 'move-node-to-workspace --focus-follows-window D'
+    alt-ctrl-shift-f = 'move-node-to-workspace --focus-follows-window F'
+    alt-ctrl-shift-g = 'move-node-to-workspace --focus-follows-window G'
+    alt-ctrl-shift-h = 'move-node-to-workspace --focus-follows-window H'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
-    alt-tab = 'workspace-back-and-forth'
+    alt-ctrl-tab = 'workspace-back-and-forth'
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor
-    alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+    alt-ctrl-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
     # Move just the focused window to the next monitor and follow it there
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-monitor
-    alt-ctrl-tab = 'move-node-to-monitor --wrap-around next --focus-follows-window'
+    alt-ctrl-shift-o = 'move-node-to-monitor --wrap-around next --focus-follows-window'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#mode
-    alt-shift-m = 'mode service'
+    alt-ctrl-shift-m = 'mode service'
 
 # 'service' binding mode declaration.
 [mode.service.binding]
@@ -133,7 +140,7 @@ gaps.outer.right =      0
     f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
     backspace = ['close-all-windows-but-current', 'mode main']
 
-    alt-shift-j = ['join-with left', 'mode main']
-    alt-shift-l = ['join-with down', 'mode main']
-    alt-shift-k = ['join-with up', 'mode main']
-    alt-shift-semicolon = ['join-with right', 'mode main']
+    alt-ctrl-shift-j = ['join-with left', 'mode main']
+    alt-ctrl-shift-l = ['join-with down', 'mode main']
+    alt-ctrl-shift-k = ['join-with up', 'mode main']
+    alt-ctrl-shift-semicolon = ['join-with right', 'mode main']
