@@ -88,7 +88,7 @@ gaps.outer.right =      0
     alt-i = 'resize smart +100'
 
     # Closing windows
-    alt-q = 'close'
+    alt-x = 'close'
 
     # Applications
     # Always open a NEW window on the current workspace instead of letting
