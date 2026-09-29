@@ -62,6 +62,16 @@ else
       # on another workspace, AeroSpace follows it there.
       open -a "$app"
       ;;
+    "Visual Studio Code")
+      # VS Code is Electron (not AppleScript-scriptable) with a single-instance
+      # lock; its bundled CLI asks the running instance for a fresh window.
+      cli="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
+      if [ -x "$cli" ]; then
+        "$cli" --new-window ${arg:+"$arg"} >/dev/null 2>&1 || open -a "$app"
+      else
+        open -a "$app"
+      fi
+      ;;
     *)
       # Generic fallback: most Cocoa apps expose "make new window" via AppleScript.
       osascript -e "tell application \"$app\" to make new window" >/dev/null 2>&1 \
