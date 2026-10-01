@@ -26,16 +26,33 @@ esac
 # hands to spawned programs does not include Homebrew's bin.
 yazi="/opt/homebrew/bin/yazi"
 
-bundle_id="$(osascript -e "id of app \"$host_app\"" 2>/dev/null)" || bundle_id=""
+# Hardcoded so the apps bound in aerospace.toml skip a ~40 ms osascript round
+# trip. Anything else still gets looked up.
+case "$host_app" in
+  Safari)               bundle_id="com.apple.Safari" ;;
+  Finder)               bundle_id="com.apple.finder" ;;
+  WezTerm)              bundle_id="com.github.wez.wezterm" ;;
+  Claude)               bundle_id="com.anthropic.claudefordesktop" ;;
+  "Visual Studio Code") bundle_id="com.microsoft.VSCode" ;;
+  *) bundle_id="$(osascript -e "id of app \"$host_app\"" 2>/dev/null)" || bundle_id="" ;;
+esac
 
 ids() {
   [ -n "$bundle_id" ] || return 0
   aerospace list-windows --monitor all --app-bundle-id "$bundle_id" --format '%{window-id}' 2>/dev/null | sort
 }
 
-ws="$(aerospace list-workspaces --focused)"
-before="$(ids)"
-running="$(osascript -e "application \"$host_app\" is running" 2>/dev/null)"
+# These three queries don't depend on each other, and each costs a process
+# spawn, so gather them concurrently rather than one after the other.
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+aerospace list-workspaces --focused >"$tmp/ws" 2>/dev/null &
+ids >"$tmp/before" 2>/dev/null &
+osascript -e "application \"$host_app\" is running" >"$tmp/running" 2>/dev/null &
+wait
+ws="$(cat "$tmp/ws")"
+before="$(cat "$tmp/before")"
+running="$(cat "$tmp/running")"
 
 if [ "$app" = "Yazi" ] && [ "$running" != "true" ]; then
   # No WezTerm yet: start one straight into yazi. Go through `open -n` rather
@@ -108,13 +125,13 @@ else
   esac
 fi
 
-# Wait for AeroSpace to notice the new window (up to ~3s).
+# Wait for AeroSpace to notice the new window (polling, up to ~6s).
 new=""
-for _ in $(seq 1 60); do
+for _ in $(seq 1 150); do
   after="$(ids)"
   new="$(comm -13 <(printf '%s\n' "$before") <(printf '%s\n' "$after") | tail -n 1)"
   [ -n "$new" ] && break
-  sleep 0.05
+  sleep 0.02
 done
 
 [ -n "$new" ] || exit 0
@@ -130,18 +147,28 @@ aerospace focus --window-id "$new"
 # because `open -a` raises the app's *previous* window -- possibly on another
 # workspace -- and AeroSpace follows it there.
 front_bundle_id() {
-  osascript -e 'tell application "System Events" to bundle identifier of first application process whose frontmost is true' 2>/dev/null
+  asn="$(lsappinfo front 2>/dev/null)"
+  [ -n "$asn" ] || return 0
+  lsappinfo info -only bundleid "$asn" 2>/dev/null |
+    sed -n 's/.*"CFBundleIdentifier"="\(.*\)"$/\1/p'
 }
 
+activated=""
 if [ -n "$bundle_id" ]; then
   for _ in $(seq 1 10); do
     [ "$(front_bundle_id)" = "$bundle_id" ] && break
     osascript -e "tell application \"System Events\" to set frontmost of (first application process whose bundle identifier is \"$bundle_id\") to true" >/dev/null 2>&1
+    activated=1
     sleep 0.1
   done
 else
   osascript -e "tell application \"$host_app\" to activate" >/dev/null 2>&1
+  activated=1
 fi
 
-# Re-assert, in case activating the app raised a different window.
-aerospace focus --window-id "$new"
+# Re-assert, in case activating the app raised a different window. When the app
+# was frontmost already we never activated it, so nothing can have moved and
+# this round trip is just latency.
+if [ -n "$activated" ]; then
+  aerospace focus --window-id "$new"
+fi
