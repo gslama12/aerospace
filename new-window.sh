@@ -14,7 +14,19 @@ set -uo pipefail
 app="${1:-Safari}"
 arg="${2:-}"
 
-bundle_id="$(osascript -e "id of app \"$app\"" 2>/dev/null)" || bundle_id=""
+# yazi is a TUI, so it has no app of its own: it lives in a WezTerm window,
+# and that is the window AeroSpace sees. Look up (and later activate) WezTerm
+# while still dispatching on "Yazi" below.
+case "$app" in
+  Yazi) host_app="WezTerm" ;;
+  *)    host_app="$app" ;;
+esac
+
+# Absolute path: WezTerm is launched by the GUI, so the PATH its mux server
+# hands to spawned programs does not include Homebrew's bin.
+yazi="/opt/homebrew/bin/yazi"
+
+bundle_id="$(osascript -e "id of app \"$host_app\"" 2>/dev/null)" || bundle_id=""
 
 ids() {
   [ -n "$bundle_id" ] || return 0
@@ -23,9 +35,14 @@ ids() {
 
 ws="$(aerospace list-workspaces --focused)"
 before="$(ids)"
-running="$(osascript -e "application \"$app\" is running" 2>/dev/null)"
+running="$(osascript -e "application \"$host_app\" is running" 2>/dev/null)"
 
-if [ "$running" != "true" ]; then
+if [ "$app" = "Yazi" ] && [ "$running" != "true" ]; then
+  # No WezTerm yet: start one straight into yazi. Go through `open -n` rather
+  # than `wezterm start`, which would stay in the foreground and keep the rest
+  # of this script from running.
+  open -na WezTerm --args start -- "$yazi" ${arg:+"$arg"}
+elif [ "$running" != "true" ]; then
   # Not running yet: a plain open gives us our window.
   if [ -n "$arg" ]; then open -a "$app" "$arg"; else open -a "$app"; fi
 else
@@ -44,6 +61,17 @@ else
       ;;
     Terminal)
       osascript -e "tell application \"Terminal\" to do script \"${arg}\"" >/dev/null
+      ;;
+    Yazi)
+      # Ask the running WezTerm for a window that runs yazi instead of a shell,
+      # so quitting yazi closes the window.
+      cli="/Applications/WezTerm.app/Contents/MacOS/wezterm"
+      if [ -x "$cli" ]; then
+        "$cli" cli spawn --new-window -- "$yazi" ${arg:+"$arg"} >/dev/null 2>&1 \
+          || open -na WezTerm --args start -- "$yazi" ${arg:+"$arg"}
+      else
+        open -na WezTerm --args start -- "$yazi" ${arg:+"$arg"}
+      fi
       ;;
     WezTerm)
       # WezTerm isn't AppleScript-scriptable; its own CLI spawns a window in
@@ -112,7 +140,7 @@ if [ -n "$bundle_id" ]; then
     sleep 0.1
   done
 else
-  osascript -e "tell application \"$app\" to activate" >/dev/null 2>&1
+  osascript -e "tell application \"$host_app\" to activate" >/dev/null 2>&1
 fi
 
 # Re-assert, in case activating the app raised a different window.

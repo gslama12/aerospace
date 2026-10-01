@@ -101,7 +101,7 @@ gaps.outer.right =      0
     # Always open a NEW window on the current workspace instead of letting
     # macOS raise an existing window sitting on another workspace.
     alt-ctrl-w = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Safari'
-    alt-ctrl-e = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Finder'
+    alt-ctrl-e = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Yazi'
     alt-ctrl-r = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh WezTerm'
     alt-ctrl-c = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Claude'
     alt-ctrl-v = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh "Visual Studio Code"'
