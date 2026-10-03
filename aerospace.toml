@@ -53,10 +53,10 @@ key-mapping.preset = 'qwerty'
 # Gaps between windows (inner-*) and between monitor edges (outer-*).
 gaps.inner.horizontal = 10
 gaps.inner.vertical =   10
-gaps.outer.left =       0
-gaps.outer.bottom =     0
-gaps.outer.top =        0
-gaps.outer.right =      0
+gaps.outer.left =       10
+gaps.outer.bottom =     10
+gaps.outer.top =        10
+gaps.outer.right =      10
 
 # Karabiner rewrites LEFT Option into ctrl+option on exactly the keys bound
 # below (rule: "AeroSpace: left Option adds ctrl"). That is why every binding
