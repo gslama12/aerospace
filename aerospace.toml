@@ -55,7 +55,7 @@ gaps.inner.horizontal = 10
 gaps.inner.vertical =   10
 gaps.outer.left =       10
 gaps.outer.bottom =     10
-gaps.outer.top =        10
+gaps.outer.top =        0
 gaps.outer.right =      10
 
 # Karabiner rewrites LEFT Option into ctrl+option on exactly the keys bound
@@ -98,7 +98,7 @@ gaps.outer.right =      10
     alt-ctrl-x = 'close'
 
     # Applications
-    # Always open a NEW window on the current workspace instead of letting
+    # Always open a NEW swindow on the current workspace instead of letting
     # macOS raise an existing window sitting on another workspace.
     alt-ctrl-w = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Safari'
     alt-ctrl-e = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Yazi'
