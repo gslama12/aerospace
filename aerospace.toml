@@ -104,7 +104,6 @@ gaps.outer.right =      10
     alt-ctrl-e = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Yazi'
     alt-ctrl-r = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh WezTerm'
     alt-ctrl-c = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Claude'
-    alt-ctrl-v = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh "Visual Studio Code"'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
     alt-ctrl-a = 'workspace A'
