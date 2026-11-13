@@ -40,7 +40,7 @@ automatically-unhide-macos-hidden-apps = false
 # List of workspaces that should stay alive even when they contain no windows,
 # even when they are invisible.
 # This config option is only available since 'config-version = 2'
-persistent-workspaces = ["A", "S", "D", "F", "G", "H"]
+persistent-workspaces = ["A", "S", "D", "F", "G", "C", "V", "Y"]
 
 # A callback that runs every time binding mode changes
 on-mode-changed = []
@@ -103,7 +103,6 @@ gaps.outer.right =      10
     alt-ctrl-w = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Safari'
     alt-ctrl-e = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Yazi'
     alt-ctrl-r = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh WezTerm'
-    alt-ctrl-c = 'exec-and-forget /Users/georgslamanig/.config/aerospace/new-window.sh Claude'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
     alt-ctrl-a = 'workspace A'
@@ -111,7 +110,9 @@ gaps.outer.right =      10
     alt-ctrl-d = 'workspace D'
     alt-ctrl-f = 'workspace F'
     alt-ctrl-g = 'workspace G'
-    alt-ctrl-h = 'workspace H'
+    alt-ctrl-c = 'workspace C'
+    alt-ctrl-v = 'workspace V'
+    alt-ctrl-y = 'workspace Y'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
     alt-ctrl-shift-a = 'move-node-to-workspace --focus-follows-window A'
@@ -119,7 +120,9 @@ gaps.outer.right =      10
     alt-ctrl-shift-d = 'move-node-to-workspace --focus-follows-window D'
     alt-ctrl-shift-f = 'move-node-to-workspace --focus-follows-window F'
     alt-ctrl-shift-g = 'move-node-to-workspace --focus-follows-window G'
-    alt-ctrl-shift-h = 'move-node-to-workspace --focus-follows-window H'
+    alt-ctrl-shift-c = 'move-node-to-workspace --focus-follows-window C'
+    alt-ctrl-shift-v = 'move-node-to-workspace --focus-follows-window V'
+    alt-ctrl-shift-y = 'move-node-to-workspace --focus-follows-window Y'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
     alt-ctrl-tab = 'workspace-back-and-forth'
@@ -131,16 +134,17 @@ gaps.outer.right =      10
     alt-ctrl-shift-o = 'move-node-to-monitor --wrap-around next --focus-follows-window'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#mode
-    alt-ctrl-shift-m = 'mode service'
+    # alt-ctrl-shift-m = 'mode service'  # service mode disabled
 
-# 'service' binding mode declaration.
-[mode.service.binding]
-    esc = ['reload-config', 'mode main']
-    r = ['flatten-workspace-tree', 'mode main'] # reset layout
-    f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
-    backspace = ['close-all-windows-but-current', 'mode main']
+# Service mode disabled (not used).
+# # 'service' binding mode declaration.
+# [mode.service.binding]
+#     esc = ['reload-config', 'mode main']
+#     r = ['flatten-workspace-tree', 'mode main'] # reset layout
+#     f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
+#     backspace = ['close-all-windows-but-current', 'mode main']
 
-    alt-ctrl-shift-j = ['join-with left', 'mode main']
-    alt-ctrl-shift-l = ['join-with down', 'mode main']
-    alt-ctrl-shift-k = ['join-with up', 'mode main']
-    alt-ctrl-shift-semicolon = ['join-with right', 'mode main']
+#     alt-ctrl-shift-j = ['join-with left', 'mode main']
+#     alt-ctrl-shift-l = ['join-with down', 'mode main']
+#     alt-ctrl-shift-k = ['join-with up', 'mode main']
+#     alt-ctrl-shift-semicolon = ['join-with right', 'mode main']
