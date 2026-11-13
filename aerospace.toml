@@ -128,6 +128,8 @@ gaps.outer.right =      10
     alt-ctrl-tab = 'workspace-back-and-forth'
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor
     alt-ctrl-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+    alt-ctrl-shift-m = 'move-workspace-to-monitor --wrap-around prev'
+    alt-ctrl-shift-comma = 'move-workspace-to-monitor --wrap-around next'
 
     # Move just the focused window to the next monitor and follow it there
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-monitor
