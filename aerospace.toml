@@ -40,7 +40,7 @@ automatically-unhide-macos-hidden-apps = false
 # List of workspaces that should stay alive even when they contain no windows,
 # even when they are invisible.
 # This config option is only available since 'config-version = 2'
-persistent-workspaces = ["A", "S", "D", "F", "G", "C", "V", "Y"]
+persistent-workspaces = ["A", "S", "D", "F", "G", "C", "V", "Q", "Y"]
 
 # A callback that runs every time binding mode changes
 on-mode-changed = []
@@ -112,7 +112,9 @@ gaps.outer.right =      10
     alt-ctrl-g = 'workspace G'
     alt-ctrl-c = 'workspace C'
     alt-ctrl-v = 'workspace V'
-    alt-ctrl-y = 'workspace Y'
+    alt-ctrl-q = 'workspace Q'
+    # z = physical key that types Y on QWERTZ (Austrian layout)
+    alt-ctrl-z = 'workspace Y'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
     alt-ctrl-shift-a = 'move-node-to-workspace --focus-follows-window A'
@@ -122,7 +124,9 @@ gaps.outer.right =      10
     alt-ctrl-shift-g = 'move-node-to-workspace --focus-follows-window G'
     alt-ctrl-shift-c = 'move-node-to-workspace --focus-follows-window C'
     alt-ctrl-shift-v = 'move-node-to-workspace --focus-follows-window V'
-    alt-ctrl-shift-y = 'move-node-to-workspace --focus-follows-window Y'
+    alt-ctrl-shift-q = 'move-node-to-workspace --focus-follows-window Q'
+    # z = physical key that types Y on QWERTZ (Austrian layout)
+    alt-ctrl-shift-z = 'move-node-to-workspace --focus-follows-window Y'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
     alt-ctrl-tab = 'workspace-back-and-forth'
