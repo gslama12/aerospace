@@ -14,17 +14,7 @@ set -uo pipefail
 app="${1:-Safari}"
 arg="${2:-}"
 
-# yazi is a TUI, so it has no app of its own: it lives in a WezTerm window,
-# and that is the window AeroSpace sees. Look up (and later activate) WezTerm
-# while still dispatching on "Yazi" below.
-case "$app" in
-  Yazi) host_app="WezTerm" ;;
-  *)    host_app="$app" ;;
-esac
-
-# Absolute path: WezTerm is launched by the GUI, so the PATH its mux server
-# hands to spawned programs does not include Homebrew's bin.
-yazi="/opt/homebrew/bin/yazi"
+host_app="$app"
 
 # Hardcoded so the apps bound in aerospace.toml skip a ~40 ms osascript round
 # trip. Anything else still gets looked up.
@@ -54,12 +44,7 @@ ws="$(cat "$tmp/ws")"
 before="$(cat "$tmp/before")"
 running="$(cat "$tmp/running")"
 
-if [ "$app" = "Yazi" ] && [ "$running" != "true" ]; then
-  # No WezTerm yet: start one straight into yazi. Go through `open -n` rather
-  # than `wezterm start`, which would stay in the foreground and keep the rest
-  # of this script from running.
-  open -na WezTerm --args start -- "$yazi" ${arg:+"$arg"}
-elif [ "$running" != "true" ]; then
+if [ "$running" != "true" ]; then
   # Not running yet: a plain open gives us our window.
   if [ -n "$arg" ]; then open -a "$app" "$arg"; else open -a "$app"; fi
 else
@@ -78,17 +63,6 @@ else
       ;;
     Terminal)
       osascript -e "tell application \"Terminal\" to do script \"${arg}\"" >/dev/null
-      ;;
-    Yazi)
-      # Ask the running WezTerm for a window that runs yazi instead of a shell,
-      # so quitting yazi closes the window.
-      cli="/Applications/WezTerm.app/Contents/MacOS/wezterm"
-      if [ -x "$cli" ]; then
-        "$cli" cli spawn --new-window -- "$yazi" ${arg:+"$arg"} >/dev/null 2>&1 \
-          || open -na WezTerm --args start -- "$yazi" ${arg:+"$arg"}
-      else
-        open -na WezTerm --args start -- "$yazi" ${arg:+"$arg"}
-      fi
       ;;
     WezTerm)
       # WezTerm isn't AppleScript-scriptable; its own CLI spawns a window in

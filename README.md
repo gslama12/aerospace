@@ -8,13 +8,13 @@ Lives at `~/.config/aerospace`, which AeroSpace reads on its own.
 ## Bindings
 
 All bindings use `alt-ctrl`, which the Karabiner config sends for left Option +
-key. Navigation follows j/k/l/; = left/up/down/right, as in WezTerm and yazi.
+key. Navigation follows j/k/l/; = left/up/down/right, as in WezTerm.
 
 - `alt-ctrl-a/s/d/f/g/h`: switch workspace; add `shift` to move the window
   there.
 - `alt-ctrl-j/k/l/;`: focus; add `shift` to move the window.
 - `alt-ctrl-u` / `alt-ctrl-i`: shrink / grow the window.
-- `alt-ctrl-w/e/r/c/v`: new Safari / yazi / WezTerm / Claude / VS Code window on
+- `alt-ctrl-w/e/r/c/v`: new Safari / Finder / WezTerm / Claude / VS Code window on
   the current workspace, via `new-window.sh`.
 - `alt-ctrl-x`: close the window.
 - `alt-ctrl-shift-m`: service mode (`esc` reloads the config).
@@ -28,9 +28,6 @@ brew install FelixKratz/formulae/borders
 
 # 2. Config
 git clone https://github.com/gslama12/aerospace-config.git ~/.config/aerospace
-
-# 3. yazi, opened by alt-ctrl-e
-brew install yazi
 ```
 
 Then open AeroSpace and give it Accessibility permission in System Settings →
