@@ -8,9 +8,12 @@ config-version = 2
 # Start AeroSpace at login
 start-at-login = true
 
-# Launch/reload sketchybar when AeroSpace starts, and whenever workspaces change
+# Launch borders and select the initial workspace on each monitor
 after-startup-command = [
-  'exec-and-forget borders active_color=0xffc6a0f6 inactive_color=0x00000000 width=8.0 hidpi=on style=round'
+  'exec-and-forget borders active_color=0xffc6a0f6 inactive_color=0x00000000 width=8.0 hidpi=on style=round',
+  'workspace C',
+  'workspace V',
+  'workspace A'
 ]
 exec-on-workspace-change = []
 
@@ -41,6 +44,9 @@ automatically-unhide-macos-hidden-apps = false
 # even when they are invisible.
 # This config option is only available since 'config-version = 2'
 persistent-workspaces = ["A", "S", "D", "F", "G", "C", "V", "Q", "Y"]
+
+# Monitors are numbered from left to right: left, main, right.
+workspace-to-monitor-force-assignment = { C = 1, V = 3, A = 'main', S = 'main', D = 'main', F = 'main', G = 'main', Q = 'main', Y = 'main' }
 
 # A callback that runs every time binding mode changes
 on-mode-changed = []
@@ -79,10 +85,10 @@ gaps.outer.right =      10
     alt-ctrl-b = 'fullscreen'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
-    alt-ctrl-j = 'focus left'
+    alt-ctrl-j = 'focus --boundaries all-monitors-outer-frame left'
     alt-ctrl-l = 'focus down'
     alt-ctrl-k = 'focus up'
-    alt-ctrl-semicolon = 'focus right'
+    alt-ctrl-semicolon = 'focus --boundaries all-monitors-outer-frame right'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move
     alt-ctrl-shift-j = 'move left'
