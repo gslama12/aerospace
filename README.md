@@ -13,7 +13,8 @@ key. Navigation follows j/k/l/; = left/up/down/right, as in WezTerm.
 - `alt-ctrl-a/s/d/f/g/c/v/q/z`: switch workspace; add `shift` to move the
   window there and follow it. `z` selects workspace `Y`.
 - `alt-ctrl-j/k/l/;`: focus left/up/down/right; left and right can cross
-  monitor boundaries. Add `shift` to move the window within the workspace.
+  monitor boundaries. Add `shift` to move the window; left and right can also
+  move it across monitors.
 - `alt-ctrl-u` / `alt-ctrl-i`: shrink / grow the window.
 - `alt-ctrl-w/e/r`: new Safari / Finder / WezTerm window on the current
   workspace, via `new-window.sh`.
