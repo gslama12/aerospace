@@ -31,6 +31,14 @@ with `alt-ctrl-shift-m` / `alt-ctrl-shift-,`; switching to a workspace focuses
 the monitor it currently lives on. A display with no workspace moved to it
 shows a numbered workspace (`1`, `2`, ...).
 
+"Displays have separate Spaces" must be **off** (System Settings → Desktop &
+Dock → Mission Control). With it on, macOS hits
+[AeroSpace#101](https://github.com/nikitabobko/AeroSpace/issues/101): when the
+same app (e.g. WezTerm) has windows on several workspaces, switching to one of
+them can bring up the app's previously used window instead, and AeroSpace
+follows it to the wrong workspace. Turn it off with the command in the setup
+section, then log out and back in.
+
 ## Setup on a new machine
 
 ```sh
@@ -40,6 +48,9 @@ brew install FelixKratz/formulae/borders
 
 # 2. Config
 git clone https://github.com/gslama12/aerospace-config.git ~/.config/aerospace
+
+# 3. Turn off "Displays have separate Spaces" (takes effect after logging out)
+defaults write com.apple.spaces spans-displays -bool true
 ```
 
 Then open AeroSpace and give it Accessibility permission in System Settings →
