@@ -10,10 +10,7 @@ start-at-login = true
 
 # Launch borders and select the initial workspace on each monitor
 after-startup-command = [
-  'exec-and-forget borders active_color=0xffc6a0f6 inactive_color=0x00000000 width=8.0 hidpi=on style=round',
-  'workspace C',
-  'workspace V',
-  'workspace A'
+  'exec-and-forget borders active_color=0xffc6a0f6 inactive_color=0x00000000 width=8.0 hidpi=on style=round'
 ]
 exec-on-workspace-change = []
 
@@ -45,9 +42,6 @@ automatically-unhide-macos-hidden-apps = false
 # This config option is only available since 'config-version = 2'
 persistent-workspaces = ["A", "S", "D", "F", "G", "C", "V", "Q", "Y"]
 
-# Monitors are numbered from left to right: left, main, right.
-workspace-to-monitor-force-assignment = { C = 1, V = 3, A = 'main', S = 'main', D = 'main', F = 'main', G = 'main', Q = 'main', Y = 'main' }
-
 # A callback that runs every time binding mode changes
 on-mode-changed = []
 
@@ -75,7 +69,8 @@ gaps.outer.right =      10
 [mode.main.binding]
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#layout
-    alt-ctrl-slash = 'layout tiles horizontal vertical'
+    alt-ctrl-o = 'layout tiles horizontal vertical'
+    alt-ctrl-y = 'layout accordion horizontal vertical'
 
     # Toggle the focused window between tiling and floating
     alt-ctrl-t = 'layout floating tiling'

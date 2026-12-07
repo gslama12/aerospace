@@ -22,20 +22,14 @@ key. Navigation follows j/k/l/; = left/up/down/right, as in WezTerm.
 - `alt-ctrl-tab`: switch to the previously focused workspace.
 - `alt-ctrl-shift-o`: move the window to the next monitor and follow it.
 - `alt-ctrl-shift-tab/m/,`: move the workspace to the next/previous/next
-  monitor. This does not work for the pinned workspaces below.
+  monitor.
 
 ## Monitors
 
-The configuration assumes three displays ordered left to right, with the
-middle display set as the macOS main display. Workspace `C` is pinned to
-monitor 1 (left), `V` to monitor 3 (right), and the other configured
-workspaces to the main display. On startup, AeroSpace shows `C`, `V`, and
-`A`, leaving focus on `A`.
-
-Use `aerospace list-monitors` to check the order. Monitor numbers can change
-when displays are connected or disconnected; update the assignments if your
-layout differs. AeroSpace can still create numbered workspaces when it needs
-to display a workspace on a monitor.
+Workspaces are not pinned to monitors. Move a workspace to another display
+with `alt-ctrl-shift-m` / `alt-ctrl-shift-,`; switching to a workspace focuses
+the monitor it currently lives on. A display with no workspace moved to it
+shows a numbered workspace (`1`, `2`, ...).
 
 ## Setup on a new machine
 
